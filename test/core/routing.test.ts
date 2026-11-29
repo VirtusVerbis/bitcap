@@ -57,3 +57,37 @@ describe("classifyPath allowlist mode", () => {
     expect(classifyPath(allowHost, "/wp-admin")).toBe("gate");
   });
 });
+
+const midnightHost: HostConfig = {
+  enabled: true,
+  mode: "allowlist",
+  neverChallenge: { exact: ["/robots.txt"], prefixes: [] },
+  probePatterns: [],
+  allow: {
+    exact: ["/", "/oi", "/site.webmanifest"],
+    prefixes: ["/assets/", "/mobile/", "/coinbase-api", "/binance-fapi"],
+  },
+  allowExtensions: [".png"],
+  pow: { baseBits: 22, ttlHours: 0.25, binding: "network", httpStatus: 403 },
+  branding: { brandColor: "#f7931a", logoUrl: "/mobile/app_icon.png", title: "", text: "" },
+};
+
+describe("classifyPath bitcoinmidnight.com", () => {
+  it("passes app shell and data", () => {
+    expect(classifyPath(midnightHost, "/")).toBe("pass");
+    expect(classifyPath(midnightHost, "/oi")).toBe("pass");
+    expect(classifyPath(midnightHost, "/assets/index-abc123.js")).toBe("pass");
+    expect(classifyPath(midnightHost, "/mobile/vv_splash.png")).toBe("pass");
+    expect(classifyPath(midnightHost, "/coinbase-api/products/BTC-USD/ticker")).toBe("pass");
+    expect(classifyPath(midnightHost, "/binance-fapi/fapi/v1/klines")).toBe("pass");
+  });
+
+  it("passes root public images via allowExtensions", () => {
+    expect(classifyPath(midnightHost, "/Off_Puck.png")).toBe("pass");
+  });
+
+  it("gates probe paths", () => {
+    expect(classifyPath(midnightHost, "/wp-admin")).toBe("gate");
+    expect(classifyPath(midnightHost, "/.env")).toBe("gate");
+  });
+});

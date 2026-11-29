@@ -91,5 +91,67 @@
       "title": "",
       "text": ""
     }
+  },
+  "bitcoinmidnight.com": {
+    "enabled": true,
+    "mode": "allowlist",
+    "neverChallenge": {
+      "exact": [
+        "/robots.txt"
+      ],
+      "prefixes": []
+    },
+    "probePatterns": [
+      "/wp-admin*",
+      "/wp-login.php",
+      "/wp-*",
+      "/xmlrpc.php",
+      "/*.php",
+      "/.env",
+      "/.git/*"
+    ],
+    "allow": {
+      "exact": [
+        "/",
+        "/oi",
+        "/site.webmanifest",
+        "/sitemap.xml",
+        "/favicon.ico",
+        "/favicon-32x32.png",
+        "/favicon-16x16.png",
+        "/apple-touch-icon.png",
+        "/android-chrome-192x192.png",
+        "/android-chrome-512x512.png"
+      ],
+      "prefixes": [
+        "/assets/",
+        "/mobile/",
+        "/binance-api",
+        "/binance-fapi",
+        "/bybit-api",
+        "/okx-api",
+        "/kraken-api",
+        "/coinbase-api"
+      ]
+    },
+    "allowExtensions": [
+      ".png",
+      ".jpeg",
+      ".jpg",
+      ".ico",
+      ".svg"
+    ],
+    "pow": {
+      "baseBits": 22,
+      "ttlHours": 0.25,
+      "binding": "network",
+      "httpStatus": 403
+    },
+    "branding": {
+      "brandColor": "#f7931a",
+      "logoUrl": "/mobile/app_icon.png",
+      "title": "",
+      "text": ""
+    }
   }
 }

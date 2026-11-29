@@ -20,6 +20,10 @@ zone_name = "bitcoinpunchup.com"
 pattern = "bitcoinbloodhound.com/*"
 zone_name = "bitcoinbloodhound.com"
 
+[[routes]]
+pattern = "bitcoinmidnight.com/*"
+zone_name = "bitcoinmidnight.com"
+
 [assets]
 directory = "assets"
 binding = "ASSETS"
