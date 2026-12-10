@@ -120,6 +120,7 @@ bitcoinmidnight.com:
     prefixes:
       - /assets/
       - /mobile/
+      - /agents/
       - /binance-api
       - /binance-fapi
       - /bybit-api
@@ -137,6 +138,45 @@ bitcoinmidnight.com:
   pow:
     baseBits: 22
     ttlHours: 0.25
+    binding: network
+    httpStatus: 403
+
+  branding:
+    brandColor: "#f7931a"
+    logoUrl: /mobile/app_icon.png
+    title: ""
+    text: ""
+
+mcp.bitcoinmidnight.com:
+  enabled: true
+  mode: probe
+
+  neverChallenge:
+    exact:
+      - /robots.txt
+    prefixes: []
+
+  probePatterns:
+    - /wp-admin*
+    - /wp-login.php
+    - /wp-*
+    - /xmlrpc.php
+    - /*.php
+    - /.env
+    - /.git/*
+
+  allow:
+    exact:
+      - /health
+    prefixes:
+      - /.well-known/
+      - /api/
+
+  allowExtensions: []
+
+  pow:
+    baseBits: 22
+    ttlHours: 24
     binding: network
     httpStatus: 403
 
