@@ -113,6 +113,7 @@
     "allow": {
       "exact": [
         "/",
+        "/llms.txt",
         "/oi",
         "/site.webmanifest",
         "/sitemap.xml",
@@ -160,9 +161,12 @@
     "mode": "probe",
     "neverChallenge": {
       "exact": [
-        "/robots.txt"
+        "/robots.txt",
+        "/llms.txt"
       ],
-      "prefixes": []
+      "prefixes": [
+        "/.well-known/mcp/"
+      ]
     },
     "probePatterns": [
       "/wp-admin*",
@@ -179,7 +183,9 @@
       ],
       "prefixes": [
         "/.well-known/",
-        "/api/"
+        "/api/",
+        "/api/agents/",
+        "/mcp"
       ]
     },
     "allowExtensions": [],

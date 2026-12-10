@@ -108,6 +108,7 @@ bitcoinmidnight.com:
   allow:
     exact:
       - /
+      - /llms.txt
       - /oi
       - /site.webmanifest
       - /sitemap.xml
@@ -154,7 +155,9 @@ mcp.bitcoinmidnight.com:
   neverChallenge:
     exact:
       - /robots.txt
-    prefixes: []
+      - /llms.txt
+    prefixes:
+      - /.well-known/mcp/
 
   probePatterns:
     - /wp-admin*
@@ -171,6 +174,8 @@ mcp.bitcoinmidnight.com:
     prefixes:
       - /.well-known/
       - /api/
+      - /api/agents/
+      - /mcp
 
   allowExtensions: []
 
