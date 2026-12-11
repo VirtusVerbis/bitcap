@@ -133,7 +133,8 @@
         "/bybit-api",
         "/okx-api",
         "/kraken-api",
-        "/coinbase-api"
+        "/coinbase-api",
+        "/.well-known/"
       ]
     },
     "allowExtensions": [
@@ -165,7 +166,7 @@
         "/llms.txt"
       ],
       "prefixes": [
-        "/.well-known/mcp/"
+        "/.well-known/"
       ]
     },
     "probePatterns": [

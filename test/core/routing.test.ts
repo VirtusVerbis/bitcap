@@ -65,7 +65,7 @@ const midnightHost: HostConfig = {
   probePatterns: [],
   allow: {
     exact: ["/", "/oi", "/site.webmanifest"],
-    prefixes: ["/assets/", "/mobile/", "/coinbase-api", "/binance-fapi"],
+    prefixes: ["/assets/", "/mobile/", "/coinbase-api", "/binance-fapi", "/.well-known/"],
   },
   allowExtensions: [".png"],
   pow: { baseBits: 22, ttlHours: 0.25, binding: "network", httpStatus: 403 },
@@ -89,5 +89,10 @@ describe("classifyPath bitcoinmidnight.com", () => {
   it("gates probe paths", () => {
     expect(classifyPath(midnightHost, "/wp-admin")).toBe("gate");
     expect(classifyPath(midnightHost, "/.env")).toBe("gate");
+  });
+
+  it("passes well-known verifier paths", () => {
+    expect(classifyPath(midnightHost, "/.well-known/glama.json")).toBe("pass");
+    expect(classifyPath(midnightHost, "/.well-known/security.txt")).toBe("pass");
   });
 });

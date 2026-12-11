@@ -128,6 +128,7 @@ bitcoinmidnight.com:
       - /okx-api
       - /kraken-api
       - /coinbase-api
+      - /.well-known/
 
   allowExtensions:
     - .png
@@ -157,7 +158,7 @@ mcp.bitcoinmidnight.com:
       - /robots.txt
       - /llms.txt
     prefixes:
-      - /.well-known/mcp/
+      - /.well-known/
 
   probePatterns:
     - /wp-admin*
